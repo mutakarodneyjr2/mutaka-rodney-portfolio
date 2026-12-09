@@ -1,64 +1,99 @@
-/** All portfolio data and public-facing content live here. */
 export const profile = {
   name: 'Mutaka Rodney',
   location: 'Kampala, Uganda',
-  title: 'Software developer & AI creative',
+  title: 'Software Engineering student',
   contactEmail: 'mutakarodney2@gmail.com',
   whatsapp: '256700207433',
   social: {
+    github: 'https://github.com/mutakarodneyjr2',
     linkedin: 'https://www.linkedin.com/in/mutaka-rodney-5415ba1b6',
-    tiktok: 'https://www.tiktok.com/@thewebgrowthpartner',
-    github: '',
   },
 };
 
-export const selectedArtworks = [
-  { id: 'stat-independence', title: 'Uganda Independence Day', client: 'Stat Solutions Research Network Limited', group: 'Corporate campaigns', image: '/media/stat-independence.webp', aspect: 'poster' },
-  { id: 'stat-customer', title: 'Customer Service Month', client: 'Stat Solutions Research Network Limited', group: 'Corporate campaigns', image: '/media/stat-customer.webp', aspect: 'poster' },
-  { id: 'birthday-julian', title: 'Birthday portrait: Julian', client: 'Private client', group: 'Portrait & occasion', image: '/media/birthday-julian.webp', aspect: 'square' },
-  { id: 'birthday-dansan', title: 'Birthday portrait: Dansan', client: 'Private client', group: 'Portrait & occasion', image: '/media/birthday-dansan.webp', aspect: 'square' },
-  { id: 'yesu-tours', title: 'Car hire & tours', client: 'Yesu Akyusa Ventures', group: 'Commercial advertising', image: '/media/yesu-tours.webp', aspect: 'poster' },
-  { id: 'yesu-services', title: 'Services promotion', client: 'Yesu Akyusa Ventures', group: 'Commercial advertising', image: '/media/yesu-services.webp', aspect: 'poster' },
-  { id: 'yesu-logo', title: 'Brand signature', client: 'Yesu Akyusa Ventures', group: 'Commercial advertising', image: '/media/yesu-logo.webp', aspect: 'wide' },
+export const clientProjects = [
+  {
+    title: 'Mnyama Sports World',
+    description: 'A football storefront with a Google Sheets catalogue, a shopping bag and WhatsApp ordering.',
+    href: 'https://mnyama-sports-world.pages.dev/',
+    linkLabel: 'Visit website',
+    image: '/media/mnyama-storefront.webp',
+  },
+  {
+    title: 'ISHA Hair & Beauty',
+    description: 'A hair-care showcase for a Jinja brand, with product photos and direct WhatsApp ordering.',
+    href: 'https://isha-hair-beauty-preview.pages.dev/',
+    linkLabel: 'Visit client preview',
+    image: '/media/isha-storefront.webp',
+  },
+] as const;
+
+export const budini = {
+  title: 'Budini Alumni',
+  description: 'A mobile app for verified alumni to reconnect, find events and discover opportunities.',
+  status: 'In development',
+  stack: 'React Native, Expo, Django REST, PostgreSQL',
+};
+
+export const budiniScreens = [
+  { title: 'Community feed', image: '/media/budini/home.webp', alt: 'Budini community feed showing an event and its RSVP button' },
+  { title: 'Sign in', image: '/media/budini/signin.webp', alt: 'Budini sign-in screen with email, Google sign-in and visitor access' },
+  { title: 'People directory', image: '/media/budini/people.webp', alt: 'Alumni directory with connection, mentor and business tabs' },
+  { title: 'Member profile', image: '/media/budini/profile.webp', alt: 'Verified member profile with posts, contributions and welfare requests' },
+  { title: 'Alumni businesses', image: '/media/budini/businesses.webp', alt: 'Alumni business listings with a WhatsApp contact action' },
+  { title: 'Opportunity actions', image: '/media/budini/opportunity.webp', alt: 'Opportunity post menu with apply, save, share and report actions' },
+  { title: 'List a business', image: '/media/budini/business-form.webp', alt: 'Form for adding a business name, category, description and photo' },
+  { title: 'Account settings', image: '/media/budini/settings.webp', alt: 'Settings for account security, privacy, notifications and administration' },
+  { title: 'Email verification', image: '/media/budini/email-verification.webp', alt: 'Email verification screen with code entry and resend options' },
+  { title: 'Launch screen', image: '/media/budini/launch.webp', alt: 'Budini Secondary School crest on the app launch screen' },
+] as const;
+
+export const artworkGroups = [
+  {
+    title: 'Corporate campaigns',
+    works: [
+      { title: 'Uganda Independence Day', client: 'Stat Solutions', image: '/media/stat-independence.webp', width: 1186, height: 1326 },
+      { title: 'Customer Service Month', client: 'Stat Solutions', image: '/media/stat-customer.webp', width: 1122, height: 1402 },
+      { title: 'Staff birthday poster', client: 'Stat Solutions', image: '/media/stat-staff-birthday.webp', width: 1120, height: 1400 },
+    ],
+  },
+  {
+    title: 'Portraits & occasions',
+    works: [
+      { title: 'Birthday portrait for Julian', client: 'Private commission', image: '/media/birthday-julian.webp', width: 1254, height: 1254 },
+      { title: 'Birthday portrait for Dansan', client: 'Private commission', image: '/media/birthday-dansan.webp', width: 1254, height: 1254 },
+      { title: 'Juremy Wills birthday poster', client: 'Portrait design', image: '/media/birthday-juremy.webp', width: 1120, height: 1400 },
+      { title: 'Rodney birthday poster', client: 'Personal work', image: '/media/birthday-rodney.webp', width: 1050, height: 1400 },
+    ],
+  },
+  {
+    title: 'Commercial advertising',
+    works: [
+      { title: 'Car hire & tours', client: 'Yesu Akyusa Ventures', image: '/media/yesu-tours.webp', width: 1122, height: 1402 },
+      { title: 'Services promotion', client: 'Yesu Akyusa Ventures', image: '/media/yesu-services.webp', width: 1122, height: 1402 },
+    ],
+  },
 ] as const;
 
 export const motionPieces = [
   {
-    number: '01',
     title: 'Digital reach',
-    subtitle: 'Websites and wider markets',
-    category: 'Business storytelling',
-    description: 'Creator-led short-form editing about digital reach, business growth and reaching customers beyond local markets.',
-    duration: '00:56',
+    description: 'How a website takes a business beyond its local market.',
+    duration: '0:56',
     poster: '/media/digital-reach-cover.webp',
     src: '/media/digital-reach.mp4',
   },
   {
-    number: '02',
     title: 'Be found',
-    subtitle: 'Visibility matters',
-    category: 'Search & discovery',
-    description: 'Short-form business education using direct-to-camera delivery, supporting footage and on-screen captions.',
-    duration: '00:55',
+    description: 'A short explainer about helping customers find your business online.',
+    duration: '0:55',
     poster: '/media/visibility-search-cover.webp',
     src: '/media/visibility-search.mp4',
   },
   {
-    number: '03',
     title: 'From views to value',
-    subtitle: 'Attention into action',
-    category: 'Social platforms',
-    description: 'An edited piece exploring the path from social attention to enquiries, conversations and business.',
-    duration: '01:08',
+    description: 'How social media attention can turn into customer enquiries.',
+    duration: '1:08',
     poster: '/media/social-conversion-cover.webp',
     src: '/media/social-conversion.mp4',
   },
-] as const;
-
-export const budiniScreens = [
-  { title: 'Sign in', image: '/media/budini-signin.webp', number: '01' },
-  { title: 'Community home', image: '/media/budini-home.webp', number: '02' },
-  { title: 'Share a memory', image: '/media/budini-memory.webp', number: '03' },
-  { title: 'People directory', image: '/media/budini-people.webp', number: '04' },
-  { title: 'Member profile', image: '/media/budini-profile.webp', number: '05' },
 ] as const;
