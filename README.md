@@ -1,65 +1,49 @@
-# Mutaka Rodney — Portfolio (first coded version)
+# Mutaka Rodney | Software Engineering & Applied AI
 
-A handcrafted **Astro + TypeScript + CSS** static portfolio implementing the editorial Figma visual direction. No purchased template, external database, backend, or required hosting cost.
+My portfolio brings together a Django-backed alumni app, client storefronts and my current work on AI prompts. I’m a software engineering student at Victoria University in Kampala, Uganda.
 
-## Run on Windows in VS Code
+**[Visit the portfolio](https://mutaka-rodney-portfolio.mutakarodney2.workers.dev/)** · [Budini case study](https://mutaka-rodney-portfolio.mutakarodney2.workers.dev/work/budini) · [About me](https://mutaka-rodney-portfolio.mutakarodney2.workers.dev/about)
 
-1. Install Node.js 20.11+ if it is not already installed.
-2. Extract this ZIP to a normal folder (for example `Documents\\mutaka-rodney-portfolio`).
-3. Open that folder in VS Code.
-4. Open Terminal → New Terminal.
-5. Run:
+## Selected work
 
-```powershell
-npm install
+| Project | What to explore |
+| --- | --- |
+| [Budini Alumni](https://mutaka-rodney-portfolio.mutakarodney2.workers.dev/work/budini) | Screens from the React Native app I’m building for Budini Secondary School alumni, backed by Django REST and PostgreSQL. |
+| [Mnyama Sports World](https://mnyama-sports-world.pages.dev/) | A football catalogue with prices managed in Google Sheets and a shopping bag that turns into a WhatsApp order. [Source code](https://github.com/mutakarodneyjr2/mnyama-sports-world) |
+| [ISHA Hair & Beauty](https://isha-hair-beauty-preview.pages.dev/) | A product showcase for a hair-care business in Jinja with product-specific WhatsApp enquiries. |
+
+The homepage also introduces ACE AI and my interest in prompt injection. Commissioned graphics and motion work have their own pages.
+
+## Run locally
+
+Use Node.js 22 and npm. From the repository root, run the following in a terminal, including PowerShell in VS Code.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Visit the URL printed by Astro (normally `http://localhost:4321`). To open on a phone on the same Wi-Fi, use your laptop's LAN IP with port `4321`, and allow access in Windows Firewall if prompted.
+Open the local address printed by Astro. To preview on a phone, connect it to the same Wi-Fi and open the network address printed by the development server.
 
-## Page map
-
-- `/` — homepage, original photography, Budini, visual work, motion preview, contact section
-- `/work/budini` — five actual mobile screens, documented as in development
-- `/work/visuals` — seven selected paid client artwork pieces; click to enlarge
-- `/work/motion` — three actual edited videos in browser-compatible H.264 video files
-- `/about` — personal biography and portrait
-
-## Important before public release
-
-- **Contacts:** edit `src/data/content.ts` to set your approved public email, WhatsApp number, and professional social profiles. The homepage intentionally does not publish a private address by default.
-- **Client permissions:** make sure publicly showing company branding and private birthday portraits is permitted by the clients and people concerned.
-- **Project status:** Budini is intentionally labeled **In Development**, not launched.
-- **Books:** Python and SQL books are intentionally excluded by request.
-- **Excluded projects:** NexaBuild and Matuumu Homecoming Mixer are not included.
-- **Motion:** edit title/caption text in `src/data/content.ts` if you want more precise descriptions of your on-camera and AI-editing workflow.
-- **Video size:** the 3 MP4s in `public/media/` are resized and transcoded to H.264/AAC for broader web compatibility and lower data consumption.
-- **Visual gallery:** originality relies on uploaded real work, custom editorial typography, and intentional space rather than AI website templates.
-
-## Build
-
-```powershell
+```sh
 npm run build
 npm run preview
 ```
 
-Astro generates the static website into `dist/`.
+Astro writes the static site to `dist/`. The [Cloudflare configuration](wrangler.jsonc) points to that directory.
 
-## Free deployment to Cloudflare Pages
+## Where things live
 
-1. Create a GitHub repository for the project and push this folder.
-2. Connect that repository to Cloudflare Pages.
-3. Set build command to `npm run build` and output directory to `dist`.
-4. Use the free `*.pages.dev` subdomain to start. A custom domain is optional later.
+- [Project descriptions and contact links](src/data/content.ts) supply the homepage and case study.
+- [Site pages](src/pages) include the homepage, About, Budini, visual work and motion.
+- [Components](src/components) and [styles](src/styles) handle navigation, image previews and responsive layouts.
+- [Static media](public/media) holds the project screens, portraits and video. The [public CV](public/Mutaka_Rodney_CV.pdf) is downloadable from the site.
 
-## Design reference
+<details>
+<summary>Media and publishing notes</summary>
 
-Figma: https://www.figma.com/design/hLnZ56gYxKwmAZ7CUToCpy
+The videos in `public/media/` use H.264/AAC. Descriptions and credits can be edited in `src/data/content.ts`. Use client-approved images and contact details when changing the public portfolio or CV.
 
-The initial site is a first implementation, subject to final content and visual QA before public deployment.
+</details>
 
-## Professional CV and contact details
-
-The approved one-page CV is included at `public/Mutaka_Rodney_CV.pdf` and is downloadable from the header, homepage, and About page. The public-facing contact details in `src/data/content.ts` are the number and email approved for the CV and portfolio.
-
-When you publish the site on Cloudflare Pages, the CV download will work at `/Mutaka_Rodney_CV.pdf`. Once a permanent domain is selected, add that verified URL to the editable Word CV and re-export the PDF before the final launch.
+[Design reference in Figma](https://www.figma.com/design/hLnZ56gYxKwmAZ7CUToCpy)
