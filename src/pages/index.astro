@@ -10,12 +10,12 @@ const featuredFilm = motionPieces[0];
 ---
 <Base
   title={`${profile.name} | ${profile.title}`}
-  description={`${profile.name}, a software engineer and founder in ${profile.location}. Budini Alumni, client websites, API security and ACE AI.`}
+  description={`${profile.name}, a software engineer and applied AI specialist in ${profile.location}. Full-stack development, prompt engineering, AI red teaming and API security.`}
 >
   <section class="home-hero wrap" aria-labelledby="home-title">
     <div class="hero-copy">
-      <h1 id="home-title">Software engineer.<br /><span>Founder.</span></h1>
-      <p class="hero-intro">I’m {profile.name}. I build full-stack web and mobile apps and test the APIs behind them.</p>
+      <h1 id="home-title">Software engineer.<br /><span>Applied AI specialist.</span></h1>
+      <p class="hero-intro">I’m {profile.name}. I build full-stack web and mobile apps, design AI workflows, and test APIs and AI guardrails.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#work">View my work <Icon name="arrow-right" /></a>
         <a class="button button-quiet" href={profile.cvPath} download>Download CV <Icon name="download" /></a>
@@ -27,12 +27,44 @@ const featuredFilm = motionPieces[0];
     </figure>
   </section>
 
+  <section class="about-band" id="about" aria-labelledby="about-title">
+    <div class="wrap portfolio-section about-summary">
+      <h2 class="section-title" id="about-title" data-reveal>About Me</h2>
+      <div class="about-summary-copy" data-reveal>
+        <p>{aboutParagraphs[0]}</p>
+        <details class="about-details">
+          <summary>More about my work</summary>
+          {aboutParagraphs.slice(1).map(paragraph => <p>{paragraph}</p>)}
+        </details>
+        <a class="back-link" href={profile.social.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap portfolio-section" id="ai" aria-labelledby="ai-title">
+    <h2 class="section-title" id="ai-title" data-reveal>Applied AI</h2>
+    <div class="ai-grid" data-reveal>
+      <div>
+        <h3>Prompt engineering</h3>
+        <p>I design reusable prompts for coding, research and content. I supply context and examples, then check results from different models against sources or tests.</p>
+      </div>
+      <div>
+        <h3>ACE AI</h3>
+        <p>I’m building a tool that turns a rough idea into a structured prompt you can use across AI assistants.</p>
+      </div>
+      <div>
+        <h3>AI red teaming</h3>
+        <p>I assessed an AI assistant across 10+ scenarios and documented how its guardrails handled conflicting instructions.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap portfolio-section" id="work" aria-labelledby="work-title">
     <h2 class="section-title" id="work-title" data-reveal>Selected work</h2>
     <article class="featured-project" aria-labelledby="budini-title" data-motion data-reveal>
       <div class="featured-copy">
         <h3 id="budini-title">{budini.title}</h3>
-        <p>I built a mobile app and API for verified alumni to reconnect, share updates and find opportunities.</p>
+        <p>I built a mobile app and API for verified alumni to reconnect, share updates and find opportunities. I tested role permissions and data access in production.</p>
         <p class="feature-stack">{budini.stack}</p>
         <a class="featured-link" href="/work/budini">More app screens <Icon name="arrow-right" /></a>
       </div>
@@ -59,29 +91,6 @@ const featuredFilm = motionPieces[0];
         </li>
       ))}
     </ul>
-  </section>
-
-  <section class="wrap portfolio-section" id="ai" aria-labelledby="ai-title">
-    <h2 class="section-title" id="ai-title" data-reveal>Security and AI</h2>
-    <div class="ai-grid" data-reveal>
-      <div><h3>API security</h3><p>I tested Budini’s production API and verified that the controls I tested blocked unauthorized access.</p></div>
-      <div><h3>ACE AI</h3><p>I’m building a tool that turns short ideas into structured prompts.</p></div>
-      <div><h3>AI guardrails</h3><p>I tested how an AI assistant handled conflicting instructions and documented where its safeguards held.</p></div>
-    </div>
-  </section>
-
-  <section class="about-band" id="about" aria-labelledby="about-title">
-    <div class="wrap portfolio-section about-summary">
-      <h2 class="section-title" id="about-title" data-reveal>About Me</h2>
-      <div class="about-summary-copy" data-reveal>
-        <p>{aboutParagraphs[0]}</p>
-        <details class="about-details">
-          <summary>More about my work</summary>
-          {aboutParagraphs.slice(1).map(paragraph => <p>{paragraph}</p>)}
-        </details>
-        <a class="back-link" href={profile.social.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" size={16} /></a>
-      </div>
-    </div>
   </section>
 
   <section class="wrap portfolio-section" id="creative" aria-labelledby="creative-title">
@@ -118,7 +127,7 @@ const featuredFilm = motionPieces[0];
     <div class="wrap contact-layout">
       <div>
         <h2 class="section-title" id="contact-title">Contact</h2>
-        <p>Open to software engineering, security research and freelance projects.</p>
+        <p>Open to software engineering and AI roles, security research, and freelance projects.</p>
       </div>
       <div class="contact-actions">
         <a href={`https://wa.me/${profile.whatsapp}`} class="contact-button" target="_blank" rel="noopener noreferrer">

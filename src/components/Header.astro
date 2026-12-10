@@ -10,8 +10,8 @@ const isAboutPage = page.replace(/\/$/, '') === '/about';
   <div class="wrap header-inner">
     <a href="/" class="wordmark" aria-label={`${profile.name}, home`}>Mutaka <span aria-hidden="true">/</span> Rodney</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="/#work" class:list={{ active: isWorkPage }}>Work</a>
       <a href="/#about" class:list={{ active: isAboutPage }}>About</a>
+      <a href="/#work" class:list={{ active: isWorkPage }}>Work</a>
       <a href="/#contact">Contact</a>
       <a href={profile.cvPath} class="header-cv" download>Download CV <Icon name="download" size={16} /></a>
     </nav>
