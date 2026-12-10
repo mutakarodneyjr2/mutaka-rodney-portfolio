@@ -1,10 +1,14 @@
 ---
+import Icon from './Icon.astro';
 import { profile } from '../data/content';
 ---
 <footer class="site-footer">
   <div class="wrap footer-layout">
-    <a href="/" class="footer-brand">MUTAKA RODNEY <span>© {new Date().getFullYear()}</span></a>
-    <span class="mono small">{profile.location.toUpperCase()} / SOFTWARE × IMAGE × MOTION</span>
-    <a href="#top" class="footer-up" aria-label="Back to top">↑</a>
+    <a href="/" class="footer-brand">{profile.name}</a>
+    <nav aria-label="More work" class="footer-nav">
+      <a href="/work/visuals" aria-current={Astro.url.pathname.replace(/\/$/, '') === '/work/visuals' ? 'page' : undefined}>Visual work</a>
+      <a href="/work/motion" aria-current={Astro.url.pathname.replace(/\/$/, '') === '/work/motion' ? 'page' : undefined}>Motion</a>
+    </nav>
+    <a href="#top" class="back-to-top" aria-label="Back to top"><Icon name="up" /></a>
   </div>
 </footer>

@@ -1,0 +1,41 @@
+<dialog class="image-viewer" aria-labelledby="image-viewer-caption">
+  <figure>
+    <figcaption class="image-viewer-caption" id="image-viewer-caption"></figcaption>
+  </figure>
+  <form method="dialog">
+    <button type="submit" autofocus>Close</button>
+  </form>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.image-viewer');
+  const figure = viewer?.querySelector('figure');
+  const caption = viewer?.querySelector<HTMLElement>('.image-viewer-caption');
+  let lastLink: HTMLAnchorElement | null = null;
+
+  if (viewer && figure && caption && typeof viewer.showModal === 'function') {
+    const image = new Image();
+    image.className = 'image-viewer-image';
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-image-preview]')) {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const thumbnail = link.querySelector('img');
+        event.preventDefault();
+        lastLink = link;
+        caption.textContent = link.dataset.imagePreview ?? '';
+        image.alt = thumbnail?.alt ?? '';
+        image.src = link.href;
+        figure.prepend(image);
+        viewer.showModal();
+      });
+    }
+
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      lastLink?.focus({ preventScroll: true });
+    });
+  }
+</script>

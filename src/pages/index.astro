@@ -1,96 +1,83 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, selectedArtworks, motionPieces } from '../data/content';
-const topArt = [selectedArtworks[0],selectedArtworks[2],selectedArtworks[4]];
+import Icon from '../components/Icon.astro';
+import PortfolioImage from '../components/PortfolioImage.astro';
+import { budini, budiniScreens, clientProjects, profile } from '../data/content';
 ---
-<Base title="Mutaka Rodney — Software, Visuals & Motion" description="The portfolio of Mutaka Rodney: software engineering, AI-assisted visual design, and motion editing in Kampala, Uganda.">
-  <section class="hero section-shell" id="top">
-    <div class="wrap">
-      <div class="hero-eyebrow mono"><span class="blue-dot"></span> SOFTWARE ENGINEERING <span class="slash">/</span> AI CREATIVE <span class="hero-place">KAMPALA, UGANDA ↗</span></div>
-      <h1 class="hero-title">CODE, IMAGE<br /><span>& EVERYTHING</span><br /><em>IN BETWEEN.</em></h1>
-      <div class="hero-bottom">
-        <span class="mono small subtle">A CREATIVE PRACTICE ACROSS THREE DISCIPLINES</span>
-        <p>I build useful digital products and explore new visual possibilities through AI-assisted imagery and motion.</p>
+<Base
+  title="Mutaka Rodney | Software Engineering & Applied AI"
+  description="Mutaka Rodney, a Software Engineering student in Kampala. Explore Budini Alumni, client websites, applied AI projects and AI security practice."
+>
+  <section class="home-hero wrap" aria-labelledby="home-title">
+    <h1 id="home-title">Software engineering.<br /><span>Applied AI.</span></h1>
+    <p class="hero-intro">I’m {profile.name}, a {profile.title} in Kampala. I build apps and websites, use AI to prototype, and study prompt injection through hands-on testing.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#work">View my work <Icon name="arrow-right" /></a>
+      <a class="button button-quiet" href="/Mutaka_Rodney_CV.pdf" download>Download CV <Icon name="download" /></a>
+    </div>
+    <figure class="hero-portrait">
+      <PortfolioImage src="/media/rodney-portrait.webp" alt="Mutaka Rodney" loading="eager" fetchpriority="high"
+        sizes="(max-width: 600px) clamp(64px, 18.4vw, 104px), (max-width: 1240px) 22vw, 286px" />
+    </figure>
+  </section>
+
+  <section class="wrap work-section" id="work" aria-labelledby="work-title">
+    <h2 class="section-title" id="work-title">Selected work</h2>
+    <a class="featured-project" href="/work/budini" data-motion>
+      <div class="featured-copy">
+        <h3>{budini.title}</h3>
+        <p>{budini.description}</p>
+        <span class="featured-link">Explore the app <Icon name="arrow-right" /></span>
+      </div>
+      <div class="featured-screens" aria-hidden="true">
+        {budiniScreens.slice(0, 2).map(screen => (
+          <PortfolioImage src={screen.image} alt="" sizes="auto, (max-width: 600px) 14vw, (max-width: 1230px) 12vw, 148px" />
+        ))}
+      </div>
+    </a>
+
+    <ul class="client-projects" aria-label="Client websites">
+      {clientProjects.map(project => (
+        <li>
+          <a class="client-project" href={project.href} target="_blank" rel="noopener noreferrer" data-motion>
+            <PortfolioImage src={project.image} alt="" sizes="auto, (max-width: 600px) 27vw, (max-width: 1240px) 13vw, 155px" />
+            <div class="client-copy">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <span class="client-action">{project.linkLabel} <Icon name="external" size={15} /></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap ai-section" id="ai" aria-labelledby="ai-title">
+    <h2 class="section-title" id="ai-title">AI in practice</h2>
+    <div class="ai-grid">
+      <div>
+        <h3>AI workflows</h3>
+        <p>I use AI to prototype and review code. I’m building ACE AI to turn short briefs into structured prompts.</p>
+      </div>
+      <div>
+        <h3>AI security testing</h3>
+        <p>I test how assistants respond to conflicting instructions and document which safeguards hold.</p>
       </div>
     </div>
   </section>
-  <section class="identity section-shell">
-    <div class="wrap identity-grid" data-reveal>
-      <div class="identity-photo"><img src="/media/rodney-portrait.webp" alt="Portrait of Mutaka Rodney" width="960" height="1200" fetchpriority="high" /></div>
-      <div class="identity-copy">
-        <span class="mono small blue">THE PERSON / BEHIND THE WORK</span>
-        <h2>I'M MUTAKA<br />RODNEY.</h2>
-        <p>Engineer by training. Creative by instinct. I bring software, AI-driven visuals and motion into one working practice.</p>
-        <div class="identity-actions"><a href="/about" class="inline-action">MORE ABOUT ME <span>↗</span></a><a href="/Mutaka_Rodney_CV.pdf" download="Mutaka_Rodney_CV.pdf" class="inline-action">DOWNLOAD CV <span>↓</span></a></div>
+
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-layout">
+      <div>
+        <h2 class="section-title" id="contact-title">Contact</h2>
+        <p>Open to software projects, internships and collaborations.</p>
       </div>
-    </div>
-  </section>
-  <section class="disciplines section-shell">
-    <div class="wrap discipline-row" aria-label="My creative disciplines">
-      <a href="/work/budini"><span class="mono small blue">01 / SOFTWARE</span><h3>Systems that work.</h3><span aria-hidden="true">↗</span></a>
-      <a href="/work/visuals"><span class="mono small blue">02 / AI VISUALS</span><h3>Visuals with intent.</h3><span aria-hidden="true">↗</span></a>
-      <a href="/work/motion"><span class="mono small blue">03 / MOTION</span><h3>Stories that move.</h3><span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-  <section id="work" class="selected-work section-shell">
-    <div class="wrap selected-head"><span class="mono small blue">SELECTED WORK / 2026</span><div class="selected-row"><h2>A practice in progress.</h2><span class="mono small blue">01—03</span></div></div>
-    <article class="budini-feature" data-reveal>
-      <div class="wrap budini-feature-grid">
-        <div class="budini-feature-content">
-          <div class="case-meta mono small"><span>01 / SOFTWARE ENGINEERING</span><span class="status-dot">IN DEVELOPMENT</span></div>
-          <h3>BUDINI<br />ALUMNI.</h3>
-          <div class="short-rule"></div>
-          <p>A community platform being built to reconnect alumni through verified membership, shared memories, purposeful connections and opportunities.</p>
-          <span class="mono small soft-white">REACT NATIVE / DJANGO REST / POSTGRESQL</span>
-          <a class="case-link" href="/work/budini">VIEW CASE STUDY <span>↗</span></a>
-        </div>
-        <div class="budini-visual" aria-label="Budini Alumni development screen previews">
-          <div class="ring ring-large"></div><div class="ring ring-mid"></div>
-          <div class="phone-shot phone-left"><img src="/media/budini-home.webp" alt="Budini Alumni community feed screen" loading="lazy" /></div>
-          <div class="phone-shot phone-middle"><img src="/media/budini-people.webp" alt="Budini Alumni people directory screen" loading="lazy" /></div>
-          <div class="phone-shot phone-right"><img src="/media/budini-profile.webp" alt="Budini Alumni profile screen" loading="lazy" /></div>
-          <div class="visual-tag mono small">REAL APP SCREENS / DEVELOPMENT PREVIEW</div>
-        </div>
-      </div>
-    </article>
-    <div class="wrap creative-work" data-reveal>
-      <div class="eyebrow mono small blue">02—03 / CLIENT GRAPHICS & MOTION</div>
-      <h2>Beyond the interface.</h2>
-      <p class="creative-intro">Selected commissioned visuals, AI-assisted promotional graphics and motion work.</p>
-      <div class="creative-feature-grid">
-        <a href="/work/visuals" class="creative-panel artwork-preview">
-          <div class="artwork-media">
-            <img class="art-primary" src={topArt[0].image} alt="Stat Solutions Uganda Independence Day commercial campaign graphic" loading="lazy" />
-            <img class="art-secondary" src={topArt[1].image} alt="Birthday celebration graphic for a paying client" loading="lazy" />
-            <span class="corner-notation mono">PAID CLIENT WORK / 2026</span>
-          </div>
-          <div class="panel-label"><h3>CLIENT / VISUAL WORK</h3><span>REAL PAID COMMISSIONS ↗</span></div>
-        </a>
-        <a href="/work/motion" class="creative-panel motion-preview">
-          <div class="motion-media">
-            <img src={motionPieces[2].poster} alt="Frame from short-form motion editing project" loading="lazy" />
-            <span class="play-badge" aria-hidden="true">▶</span>
-            <span class="mono motion-notice">THREE SELECTED FILMS</span>
-          </div>
-          <div class="panel-label"><h3>MOTION / EDITING</h3><span>VIEW FILMS ↗</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-  <section class="about-teaser" data-reveal>
-    <div class="wrap about-teaser-grid">
-      <div><div class="mono small blue">04 / ABOUT THE PRACTICE</div><h2>ONE PRACTICE.<br />MANY MEDIUMS.</h2></div>
-      <div class="about-teaser-copy"><p>I'm Mutaka Rodney, a software engineering student and creative technologist based in Kampala, Uganda. My work connects product engineering with the expressive possibilities of artificial intelligence.</p><div class="short-rule"></div><span class="mono small blue">CURRENT FOCUS</span><p class="mono small">REACT NATIVE / DJANGO / AI IMAGE / VIDEO</p><a href="/about" class="inline-action">EXPLORE MY PRACTICE <span>↗</span></a></div>
-    </div>
-  </section>
-  <section id="contact" class="contact-section" data-reveal>
-    <div class="wrap contact-grid">
-      <div><span class="mono small">05 / HAVE A PROJECT OR AN IDEA?</span><h2>LET'S MAKE<br />SOMETHING REAL.</h2></div>
       <div class="contact-actions">
-        {profile.contactEmail ? <a href={`mailto:${profile.contactEmail}`} class="light-button">START A CONVERSATION <span>↗</span></a> : <div class="light-button light-button-note">CONTACT DETAILS COMING SOON <span>↗</span></div>}
-        <p>Open to thoughtful collaborations across software, visual design and motion.</p>
-        <a href={`https://wa.me/${profile.whatsapp}`} class="contact-secondary" target="_blank" rel="noopener noreferrer">WHATSAPP <span aria-hidden="true">↗</span></a>
-        <a href={profile.social.linkedin} class="contact-secondary" target="_blank" rel="noopener noreferrer">LINKEDIN <span aria-hidden="true">↗</span></a>
+        <a href={`https://wa.me/${profile.whatsapp}`} class="contact-button" target="_blank" rel="noopener noreferrer">
+          <img src="/whatsapp.svg" width="20" height="20" alt="" /> WhatsApp
+        </a>
+        <a href={`mailto:${profile.contactEmail}`} class="contact-button contact-button-outline"><Icon name="mail" size={20} /> Email</a>
+        <a class="contact-social" href={profile.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Icon name="external" size={15} /></a>
       </div>
     </div>
   </section>
