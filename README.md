@@ -1,6 +1,6 @@
-# Mutaka Rodney | Software Engineering & Applied AI
+# Mutaka Rodney | Software Engineer & Founder
 
-My portfolio brings together a Django-backed alumni app, client storefronts and my current work on AI prompts. I’m a software engineering student at Victoria University in Kampala, Uganda.
+I’m a software engineer and founder based in Kampala, Uganda. My portfolio covers the Budini Alumni Platform, client storefronts, API security and applied AI.
 
 **[Visit the portfolio](https://mutaka-rodney-portfolio.mutakarodney2.workers.dev/)** · [Budini case study](https://mutaka-rodney-portfolio.mutakarodney2.workers.dev/work/budini) · [About me](https://mutaka-rodney-portfolio.mutakarodney2.workers.dev/about)
 
@@ -12,7 +12,7 @@ My portfolio brings together a Django-backed alumni app, client storefronts and 
 | [Mnyama Sports World](https://mnyama-sports-world.pages.dev/) | A football catalogue with prices managed in Google Sheets and a shopping bag that turns into a WhatsApp order. [Source code](https://github.com/mutakarodneyjr2/mnyama-sports-world) |
 | [ISHA Hair & Beauty](https://isha-hair-beauty-preview.pages.dev/) | A product showcase for a hair-care business in Jinja with product-specific WhatsApp enquiries. |
 
-The homepage also introduces ACE AI and my interest in prompt injection. Commissioned graphics and motion work have their own pages.
+The homepage also introduces ACE AI and my work on AI guardrail testing. Commissioned graphics and motion work have their own pages.
 
 ## Run locally
 

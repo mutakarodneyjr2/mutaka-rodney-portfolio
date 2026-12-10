@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Mutaka Rodney',
   location: 'Kampala, Uganda',
-  title: 'Software Engineering student',
+  title: 'Software Engineer and Founder',
   contactEmail: 'mutakarodney2@gmail.com',
   whatsapp: '256700207433',
   social: {

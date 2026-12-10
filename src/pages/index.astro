@@ -5,12 +5,12 @@ import PortfolioImage from '../components/PortfolioImage.astro';
 import { budini, budiniScreens, clientProjects, profile } from '../data/content';
 ---
 <Base
-  title="Mutaka Rodney | Software Engineering & Applied AI"
-  description="Mutaka Rodney, a Software Engineering student in Kampala. Explore Budini Alumni, client websites, applied AI projects and AI security practice."
+  title="Mutaka Rodney | Software Engineer &amp; Founder"
+  description="Mutaka Rodney is a software engineer and founder in Kampala, Uganda. Explore his work in full-stack development, API security and applied AI."
 >
   <section class="home-hero wrap" aria-labelledby="home-title">
-    <h1 id="home-title">Software engineering.<br /><span>Applied AI.</span></h1>
-    <p class="hero-intro">I’m {profile.name}, a {profile.title} in Kampala. I build apps and websites, use AI to prototype, and study prompt injection through hands-on testing.</p>
+    <h1 id="home-title">Software engineer.<br /><span>Founder.</span></h1>
+    <p class="hero-intro">I’m {profile.name}, a {profile.title.toLowerCase()} in Kampala. I build full-stack web and mobile applications with Django REST Framework and React Native, and test the APIs I build.</p>
     <div class="hero-actions">
       <a class="button button-primary" href="#work">View my work <Icon name="arrow-right" /></a>
       <a class="button button-quiet" href="/Mutaka_Rodney_CV.pdf" download>Download CV <Icon name="download" /></a>
@@ -70,7 +70,7 @@ import { budini, budiniScreens, clientProjects, profile } from '../data/content'
     <div class="wrap contact-layout">
       <div>
         <h2 class="section-title" id="contact-title">Contact</h2>
-        <p>Open to software projects, internships and collaborations.</p>
+        <p>Open to software engineering roles, client projects and collaborations.</p>
       </div>
       <div class="contact-actions">
         <a href={`https://wa.me/${profile.whatsapp}`} class="contact-button" target="_blank" rel="noopener noreferrer">
