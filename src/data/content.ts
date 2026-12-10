@@ -2,6 +2,7 @@ export const profile = {
   name: 'Mutaka Rodney',
   location: 'Kampala, Uganda',
   title: 'Software Engineer and Founder',
+  cvPath: '/Mutaka_Rodney_CV.pdf',
   contactEmail: 'mutakarodney2@gmail.com',
   whatsapp: '256700207433',
   social: {
@@ -9,6 +10,13 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/mutaka-rodney-5415ba1b6',
   },
 };
+
+export const aboutParagraphs = [
+  'I am a Software Engineer, Founder, and AI Red Teamer based in Kampala, Uganda. My philosophy is simple: Build it, break it, and secure it.',
+  "As the founder of the Budini Alumni Platform, I engineered a full-stack ecosystem (Django REST backend + React Native mobile app) from the ground up. But writing the code was only half the battle. To ensure the platform was resilient against real-world threats, I transitioned into an authorized White Hat Penetration Tester, conducting a rigorous API security audit against my own live production environment. I executed targeted attacks for BOLA, BFLA, and Mass Assignment vulnerabilities, ultimately proving the system's defenses were robust.",
+  'My expertise lies at the intersection of Full-Stack Development and Offensive Security. I specialize in API vulnerability testing (OWASP Top 10), JWT lifecycle exploitation, and AI Red Teaming—probing enterprise LLM chatbots for Prompt Injection and Guardrail bypasses.',
+  'Whether I am writing Django serializers, intercepting mobile traffic, or deploying payloads from a Linux environment, my goal is the same: to build software that is secure by design, not by accident. I am currently open to software engineering internships, security research roles, and high-impact freelance projects.',
+] as const;
 
 export const clientProjects = [
   {
@@ -28,7 +36,7 @@ export const clientProjects = [
 ] as const;
 
 export const budini = {
-  title: 'Budini Alumni',
+  title: 'Budini Alumni Platform',
   description: 'A mobile app for verified alumni to reconnect, find events and discover opportunities.',
   status: 'In development',
   stack: 'React Native, Expo, Django REST, PostgreSQL',

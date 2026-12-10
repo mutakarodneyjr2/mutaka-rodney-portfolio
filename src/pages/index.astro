@@ -1,40 +1,49 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import ImageViewer from '../components/ImageViewer.astro';
 import PortfolioImage from '../components/PortfolioImage.astro';
-import { budini, budiniScreens, clientProjects, profile } from '../data/content';
+import { aboutParagraphs, artworkGroups, budini, budiniScreens, clientProjects, motionPieces, profile } from '../data/content';
+
+const featuredArt = [artworkGroups[0].works[0], artworkGroups[2].works[0]];
+const featuredFilm = motionPieces[0];
 ---
 <Base
-  title="Mutaka Rodney | Software Engineer &amp; Founder"
-  description="Mutaka Rodney is a software engineer and founder in Kampala, Uganda. Explore his work in full-stack development, API security and applied AI."
+  title={`${profile.name} | ${profile.title}`}
+  description={`${profile.name}, a software engineer and founder in ${profile.location}. Budini Alumni, client websites, API security and ACE AI.`}
 >
   <section class="home-hero wrap" aria-labelledby="home-title">
-    <h1 id="home-title">Software engineer.<br /><span>Founder.</span></h1>
-    <p class="hero-intro">I’m {profile.name}, a {profile.title.toLowerCase()} in Kampala. I build full-stack web and mobile applications with Django REST Framework and React Native, and test the APIs I build.</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="#work">View my work <Icon name="arrow-right" /></a>
-      <a class="button button-quiet" href="/Mutaka_Rodney_CV.pdf" download>Download CV <Icon name="download" /></a>
+    <div class="hero-copy">
+      <h1 id="home-title">Software engineer.<br /><span>Founder.</span></h1>
+      <p class="hero-intro">I’m {profile.name}. I build full-stack web and mobile apps and test the APIs behind them.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#work">View my work <Icon name="arrow-right" /></a>
+        <a class="button button-quiet" href={profile.cvPath} download>Download CV <Icon name="download" /></a>
+      </div>
     </div>
     <figure class="hero-portrait">
       <PortfolioImage src="/media/rodney-portrait.webp" alt="Mutaka Rodney" loading="eager" fetchpriority="high"
-        sizes="(max-width: 600px) clamp(64px, 18.4vw, 104px), (max-width: 1240px) 22vw, 286px" />
+        sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1440px) 34vw, 488px" />
     </figure>
   </section>
 
-  <section class="wrap work-section" id="work" aria-labelledby="work-title">
-    <h2 class="section-title" id="work-title">Selected work</h2>
-    <a class="featured-project" href="/work/budini" data-motion>
+  <section class="wrap portfolio-section" id="work" aria-labelledby="work-title">
+    <h2 class="section-title" id="work-title" data-reveal>Selected work</h2>
+    <article class="featured-project" aria-labelledby="budini-title" data-motion data-reveal>
       <div class="featured-copy">
-        <h3>{budini.title}</h3>
-        <p>{budini.description}</p>
-        <span class="featured-link">Explore the app <Icon name="arrow-right" /></span>
+        <h3 id="budini-title">{budini.title}</h3>
+        <p>I built a mobile app and API for verified alumni to reconnect, share updates and find opportunities.</p>
+        <p class="feature-stack">{budini.stack}</p>
+        <a class="featured-link" href="/work/budini">More app screens <Icon name="arrow-right" /></a>
       </div>
-      <div class="featured-screens" aria-hidden="true">
-        {budiniScreens.slice(0, 2).map(screen => (
-          <PortfolioImage src={screen.image} alt="" sizes="auto, (max-width: 600px) 14vw, (max-width: 1230px) 12vw, 148px" />
+      <div class="featured-screens" aria-label="Budini Alumni app screens">
+        {budiniScreens.slice(0, 3).map(screen => (
+          <a class="project-screen" href={screen.image} data-image-preview={screen.title} aria-label={`Enlarge ${screen.title}`}>
+            <PortfolioImage src={screen.image} alt={screen.alt} sizes="auto, (max-width: 640px) 27vw, (max-width: 1440px) 12vw, 160px" />
+          </a>
         ))}
       </div>
-    </a>
+    </article>
 
     <ul class="client-projects" aria-label="Client websites">
       {clientProjects.map(project => (
@@ -52,16 +61,55 @@ import { budini, budiniScreens, clientProjects, profile } from '../data/content'
     </ul>
   </section>
 
-  <section class="wrap ai-section" id="ai" aria-labelledby="ai-title">
-    <h2 class="section-title" id="ai-title">AI in practice</h2>
-    <div class="ai-grid">
-      <div>
-        <h3>AI workflows</h3>
-        <p>I use AI to prototype and review code. I’m building ACE AI to turn short briefs into structured prompts.</p>
+  <section class="wrap portfolio-section" id="ai" aria-labelledby="ai-title">
+    <h2 class="section-title" id="ai-title" data-reveal>Security and AI</h2>
+    <div class="ai-grid" data-reveal>
+      <div><h3>API security</h3><p>I tested Budini’s production API and verified that the controls I tested blocked unauthorized access.</p></div>
+      <div><h3>ACE AI</h3><p>I’m building a tool that turns short ideas into structured prompts.</p></div>
+      <div><h3>AI guardrails</h3><p>I tested how an AI assistant handled conflicting instructions and documented where its safeguards held.</p></div>
+    </div>
+  </section>
+
+  <section class="about-band" id="about" aria-labelledby="about-title">
+    <div class="wrap portfolio-section about-summary">
+      <h2 class="section-title" id="about-title" data-reveal>About Me</h2>
+      <div class="about-summary-copy" data-reveal>
+        <p>{aboutParagraphs[0]}</p>
+        <details class="about-details">
+          <summary>More about my work</summary>
+          {aboutParagraphs.slice(1).map(paragraph => <p>{paragraph}</p>)}
+        </details>
+        <a class="back-link" href={profile.social.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" size={16} /></a>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap portfolio-section" id="creative" aria-labelledby="creative-title">
+    <h2 class="section-title" id="creative-title" data-reveal>Graphics and video</h2>
+    <div class="creative-grid" data-reveal>
       <div>
-        <h3>AI security testing</h3>
-        <p>I test how assistants respond to conflicting instructions and document which safeguards hold.</p>
+        <h3>Client graphics</h3>
+        <div class="creative-artwork">
+          {featuredArt.map(art => (
+            <figure>
+              <a class="gallery-image artwork-image" href={art.image} data-image-preview={art.title} aria-label={`Enlarge ${art.title}`}>
+                <PortfolioImage src={art.image} alt={art.title} sizes="auto, (max-width: 640px) 43vw, 24vw" />
+              </a>
+              <figcaption>{art.client}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <a class="back-link" href="/work/visuals">More graphics <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div id="motion">
+        <h3>Video editing</h3>
+        <div class="video-preview">
+          <video controls playsinline preload="none" poster={featuredFilm.poster} aria-label={featuredFilm.title}>
+            <source src={featuredFilm.src} type="video/mp4" />
+            <a href={featuredFilm.src}>Download {featuredFilm.title}</a>
+          </video>
+        </div>
+        <a class="back-link" href="/work/motion">More videos <Icon name="arrow-right" size={16} /></a>
       </div>
     </div>
   </section>
@@ -70,7 +118,7 @@ import { budini, budiniScreens, clientProjects, profile } from '../data/content'
     <div class="wrap contact-layout">
       <div>
         <h2 class="section-title" id="contact-title">Contact</h2>
-        <p>Open to software engineering roles, client projects and collaborations.</p>
+        <p>Open to software engineering, security research and freelance projects.</p>
       </div>
       <div class="contact-actions">
         <a href={`https://wa.me/${profile.whatsapp}`} class="contact-button" target="_blank" rel="noopener noreferrer">
@@ -81,4 +129,5 @@ import { budini, budiniScreens, clientProjects, profile } from '../data/content'
       </div>
     </div>
   </section>
+  <ImageViewer />
 </Base>

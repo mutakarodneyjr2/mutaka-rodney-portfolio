@@ -2,18 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PortfolioImage from '../components/PortfolioImage.astro';
-import { profile } from '../data/content';
+import { aboutParagraphs, profile } from '../data/content';
 ---
 <Base title="About | Mutaka Rodney" description="Mutaka Rodney builds full-stack software in Kampala, Uganda. He founded Budini Alumni and works on API security and applied AI.">
   <section class="wrap about-layout" aria-labelledby="about-title">
     <div class="about-copy">
       <a class="back-link" href="/"><Icon name="arrow-left" size={16} /> Home</a>
-      <h1 id="about-title">{profile.name}</h1>
-      <p class="page-lead">I’m a {profile.title.toLowerCase()} based in {profile.location}. I build web and mobile applications and test their security.</p>
-      <p>I founded the Budini Alumni Platform and built its React Native interface and Django REST backend. I also build websites for Ugandan businesses, including Mnyama Sports World and ISHA Hair &amp; Beauty.</p>
-      <p>I’ve tested the Budini API’s authentication and access controls in production. I’m building ACE AI, a tool that turns short briefs into structured prompts, and I assess how AI assistants enforce their safeguards.</p>
+      <h1 id="about-title">About Me</h1>
+      <p class="page-lead">{aboutParagraphs[0]}</p>
+      {aboutParagraphs.slice(1).map(paragraph => <p>{paragraph}</p>)}
       <div class="hero-actions">
-        <a class="button button-primary" href="/Mutaka_Rodney_CV.pdf" download>Download CV <Icon name="download" /></a>
+        <a class="button button-primary" href={profile.cvPath} download>Download CV <Icon name="download" /></a>
         <a class="button button-quiet" href={profile.social.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" /></a>
       </div>
     </div>

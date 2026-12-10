@@ -11,7 +11,7 @@ if (!viewTimelines && 'IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('[data-motion]').forEach(element => observer.observe(element));
+  document.querySelectorAll('[data-motion], [data-reveal]').forEach(element => observer.observe(element));
 }
 
 const meter = document.querySelector<HTMLElement>('.scroll-meter');
