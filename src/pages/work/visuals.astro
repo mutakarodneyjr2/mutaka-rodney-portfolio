@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ImageViewer from '../../components/ImageViewer.astro';
+import PortfolioImage from '../../components/PortfolioImage.astro';
 import { artworkGroups } from '../../data/content';
 ---
 <Base title="Visual Work | Mutaka Rodney" description="A gallery of client campaigns, portrait designs and commercial graphics by Mutaka Rodney.">
@@ -18,8 +19,9 @@ import { artworkGroups } from '../../data/content';
           <div class="artwork-grid">
             {group.works.map(work => (
               <figure>
-                <a class="gallery-image artwork-image" href={work.image} data-image-preview={work.title} aria-label={`Enlarge ${work.title}`}>
-                  <img src={work.image} alt={work.title} width={work.width} height={work.height} loading="lazy" decoding="async" />
+                <a class="gallery-image artwork-image" href={work.image} data-motion data-image-preview={work.title} aria-label={`Enlarge ${work.title}`}>
+                  <PortfolioImage src={work.image} alt={work.title}
+                    sizes="auto, (max-width: 600px) 45vw, (max-width: 760px) 30vw, (max-width: 1240px) 22vw, 272px" />
                 </a>
                 <figcaption><strong>{work.title}</strong><span>{work.client}</span></figcaption>
               </figure>

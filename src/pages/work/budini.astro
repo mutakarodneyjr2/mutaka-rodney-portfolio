@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ImageViewer from '../../components/ImageViewer.astro';
+import PortfolioImage from '../../components/PortfolioImage.astro';
 import { budini, budiniScreens } from '../../data/content';
 ---
 <Base title="Budini Alumni | Mutaka Rodney" description="Explore the current Budini Alumni mobile interface and Mutaka Rodney’s software work on the project.">
@@ -24,8 +25,8 @@ import { budini, budiniScreens } from '../../data/content';
       <div class="screen-grid">
         {budiniScreens.map(screen => (
           <figure>
-            <a class="gallery-image screen-image" href={screen.image} data-image-preview={screen.title} aria-label={`Enlarge ${screen.title}`}>
-              <img src={screen.image} alt={screen.alt} width="640" height="1348" loading="lazy" decoding="async" />
+            <a class="gallery-image screen-image" href={screen.image} data-motion data-image-preview={screen.title} aria-label={`Enlarge ${screen.title}`}>
+              <PortfolioImage src={screen.image} alt={screen.alt} sizes="auto, (max-width: 600px) 30vw, (max-width: 1240px) 18vw, 216px" />
             </a>
             <figcaption>{screen.title}</figcaption>
           </figure>

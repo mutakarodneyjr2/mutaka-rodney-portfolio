@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import PortfolioImage from '../components/PortfolioImage.astro';
 import { budini, budiniScreens, clientProjects, profile } from '../data/content';
 ---
 <Base
@@ -15,13 +16,14 @@ import { budini, budiniScreens, clientProjects, profile } from '../data/content'
       <a class="button button-quiet" href="/Mutaka_Rodney_CV.pdf" download>Download CV <Icon name="download" /></a>
     </div>
     <figure class="hero-portrait">
-      <img src="/media/rodney-portrait.webp" alt="Mutaka Rodney" width="960" height="1200" fetchpriority="high" />
+      <PortfolioImage src="/media/rodney-portrait.webp" alt="Mutaka Rodney" loading="eager" fetchpriority="high"
+        sizes="(max-width: 600px) clamp(64px, 18.4vw, 104px), (max-width: 1240px) 22vw, 286px" />
     </figure>
   </section>
 
   <section class="wrap work-section" id="work" aria-labelledby="work-title">
     <h2 class="section-title" id="work-title">Selected work</h2>
-    <a class="featured-project" href="/work/budini">
+    <a class="featured-project" href="/work/budini" data-motion>
       <div class="featured-copy">
         <h3>{budini.title}</h3>
         <p>{budini.description}</p>
@@ -29,7 +31,7 @@ import { budini, budiniScreens, clientProjects, profile } from '../data/content'
       </div>
       <div class="featured-screens" aria-hidden="true">
         {budiniScreens.slice(0, 2).map(screen => (
-          <img src={screen.image} alt="" width="640" height="1348" loading="lazy" decoding="async" />
+          <PortfolioImage src={screen.image} alt="" sizes="auto, (max-width: 600px) 14vw, (max-width: 1230px) 12vw, 148px" />
         ))}
       </div>
     </a>
@@ -37,8 +39,8 @@ import { budini, budiniScreens, clientProjects, profile } from '../data/content'
     <ul class="client-projects" aria-label="Client websites">
       {clientProjects.map(project => (
         <li>
-          <a class="client-project" href={project.href} target="_blank" rel="noopener noreferrer">
-            <img src={project.image} alt="" width="896" height="544" loading="lazy" decoding="async" />
+          <a class="client-project" href={project.href} target="_blank" rel="noopener noreferrer" data-motion>
+            <PortfolioImage src={project.image} alt="" sizes="auto, (max-width: 600px) 27vw, (max-width: 1240px) 13vw, 155px" />
             <div class="client-copy">
               <h3>{project.title}</h3>
               <p>{project.description}</p>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import PortfolioImage from '../components/PortfolioImage.astro';
 import { profile } from '../data/content';
 ---
 <Base title="About | Mutaka Rodney" description="Meet Mutaka Rodney, a Software Engineering student in Kampala working on mobile apps, websites and applied AI.">
@@ -16,6 +17,7 @@ import { profile } from '../data/content';
         <a class="button button-quiet" href={profile.social.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" /></a>
       </div>
     </div>
-    <img src="/media/rodney-portrait.webp" alt="Mutaka Rodney" width="960" height="1200" />
+    <PortfolioImage src="/media/rodney-portrait.webp" alt="Mutaka Rodney" loading="eager"
+      sizes="(max-width: 600px) min(290px, 90vw), (max-width: 1240px) 32vw, 410px" />
   </section>
 </Base>
