@@ -3,11 +3,21 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+const covers = {
+  portfolio: 'Mutaka Rodney, software engineer working on web and mobile apps and applied AI.',
+  budini: 'Budini Alumni sign-in and community feed from the React Native app by Mutaka Rodney.',
+  visuals: 'Selected campaign designs by Mutaka Rodney for Ugandan businesses.',
+  motion: 'Frames from short videos edited by Mutaka Rodney.',
+};
+
 interface Props {
   title: string;
   description: string;
+  cover?: keyof typeof covers | false;
 }
-const { title, description } = Astro.props;
+const { title, description, cover = 'portfolio' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = cover && new URL(`/media/share/${cover}.jpg`, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -16,9 +26,23 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F5F4EF" />
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    {cover && image && (
+      <>
+        <link rel="canonical" href={canonical.href} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:image" content={image.href} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={covers[cover]} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={image.href} />
+        <meta name="twitter:image:alt" content={covers[cover]} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
